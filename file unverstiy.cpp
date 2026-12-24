@@ -157,3 +157,78 @@ public:
         }
     }
 };
+
+class Department {
+private:
+string deptName;
+Course* deptCourses[10];
+int courseTotal;
+Person* members[20];
+int memberTotal;
+
+public:
+Department(string name) : deptName(name), courseTotal(0), memberTotal(0) {
+for (int i = 0; i < 10; i++) deptCourses[i] = nullptr;
+for (int i = 0; i < 20; i++) members[i] = nullptr;
+}
+
+~Department() {  
+    for (int i = 0; i < courseTotal; i++) {  
+        delete deptCourses[i];  
+    }  
+}  
+
+void createCourse(string code, string title, int credits) {  
+    if (courseTotal < 10) {  
+        deptCourses[courseTotal++] = new Course(code, title, credits);  
+    }  
+}  
+
+Course* getCourse(int index) const {  
+    if (index >= 0 && index < courseTotal) {  
+        return deptCourses[index];  
+    }  
+    return nullptr;  
+}  
+
+void addMember(Person* person) {  
+    if (memberTotal < 20 && person != nullptr) {  
+        members[memberTotal++] = person;  
+    }  
+}  
+
+void showDepartmentReport() const {  
+    cout << "==========================================" << endl;  
+    cout << "Department: " << deptName << endl;  
+    cout << "==========================================" << endl;  
+    for (int i = 0; i < memberTotal; i++) {  
+        members[i]->displayInfo();  
+        cout << "------------------------------------------" << endl;  
+    }  
+}
+
+};
+
+int main() {
+Department aiDept("Artificial Intelligence");
+
+aiDept.createCourse("AI101", "Object-Oriented Programming", 3);  
+aiDept.createCourse("AI102", "Knowledge Representation", 3);  
+
+Professor* prof1 = new Professor(501, "Dr. Ahmed Ali", "ahmed@uni.edu.iq", "Artificial Intelligence", 1800.0);  
+prof1->assignCourse(aiDept.getCourse(0));  
+
+Student* stu1 = new Student(1001, "Zahraa Bahaa", "zahraa@uni.edu.iq", 3.85);  
+stu1->enrollCourse(aiDept.getCourse(0));  
+stu1->enrollCourse(aiDept.getCourse(1));  
+stu1->updateGpa(15.6, 4);  
+
+aiDept.addMember(prof1);  
+aiDept.addMember(stu1);  
+
+aiDept.showDepartmentReport();  
+
+delete prof1;  
+delete stu1;  
+
+return 0;
